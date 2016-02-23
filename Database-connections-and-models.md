@@ -41,11 +41,11 @@ A model can be created through extending the database model “AbstractDatabaseM
 
 The constructor of the AbstractDatabaseModel awaits to receive a database connection which will be available as:
 
-   $this->connection
+    $this->connection
 
 inside the model.
 
-When creating an instance of a model, you'd simply create it using the _ConnectionBuilder class that will create the appropriate connection as described in the section before:
+When creating an instance of a model, you'd simply create it using the _ConnectionBuilder_ class that will create the appropriate connection as described in the section before:
 
     $sampleModel= new SampleModel(ConnectionBuilder::fromDatabaseIni('sampledb'));
     $sampleModel->save(array('id' => '1', 'name' => 'Test')); 
