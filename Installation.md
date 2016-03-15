@@ -14,6 +14,8 @@ To define the wanted stage, you will need to set up an environment variable on t
  
 inside the project (*not* framework) directory.
 
+If the STAGE variable is not present, the application will be interpreted as productive, therefor the "etc/prod" configuration files will be used.
+
 ### Securing your “etc” directory
  
 If using the “etc” directory it is required to secure it against web access. There are two recommended actions to achieve this:
