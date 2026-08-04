@@ -28,9 +28,25 @@ The above example is taken from the framework.php file and will include the fram
  
 Use the static “Configuration” class to access the parameters from the files located in the current stage’s configuration files:
  
-    $arrPublicUris = Configuration::get('access-rules', 'public');
+    $shortName = Configuration::get('project', 'shortname');
  
-The above example corresponds to the project file “etc/prod/access-rules.ini” with the following file structure:
+The above example corresponds to the project file “etc/prod/project.ini” with the following file structure:
+
+    shortname="MP"
+    name="My project"  
+
+You can also use sections, e.g., to better separate entries:
+
+    $connectionString = Configuration::get('database', 'app', 'url');
+
+For file "etc/prod/database.ini" with content like:
+
+    [app]
+    url="oracle://MY_SERVER:1433/SIG?user=password"
+
+There is a special instance of the `Configuration` class available called `DatabaseConfiguration`, which is just used to shorten the calls, as it will always use the "database.ini" file. To use it in case of the above configuration, a call would look like this:
+
+    $connectionString = DatabaseConfiguration::get('app', 'url');
 
 It will return an array with the values left of the equal sign as array keys and right hand side values as array values.
  
