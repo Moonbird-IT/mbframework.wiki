@@ -47,23 +47,17 @@ For file "etc/prod/database.ini" with content like:
 There is a special instance of the `Configuration` class available called `DatabaseConfiguration`, which is just used to shorten the calls, as it will always use the "database.ini" file. To use it in case of the above configuration, a call would look like this:
 
     $connectionString = DatabaseConfiguration::get('app', 'url');
-
-It will return an array with the values left of the equal sign as array keys and right hand side values as array values.
- 
-A single key from the above array could be accessed using:
- 
-    $uriAction = Configuration::get('access-rules', 'public', ‘_ACTION’);
  
 ### Connecting to a database
  
 To create a database connection, use the static class “ConnectionBuilder” (which will use the “Connection” class representing a factory to create and return the required specific database class). The connection can be created with one of the following methods:
  
-    ConnectionBuilder::fromDatabaseIni('dbident');
+    ConnectionBuilder::fromDatabaseIni('app');
  
-(which will use the “url” parameter for section “dbident” from file “etc/prod/database.ini”):
+(which will use the “url” parameter for section “app” from file “etc/prod/database.ini”, similar to the previous example):
  
 Alternatively you may pass in the URL instead of using the reference to the database.ini entry:
  
     ConnectionBuilder::fromUrl("mssql://hostname/db?user=pass");
  
-Currently only “mssql”, “oracle” and “sqlsrv” are supported, each of them relies on the required PHP extension i.e. “php_mssql.dll”.
+Currently only "oracle", "sqlsrv" and "mysqli" are supported, each of them relies on the required PHP extension. Please note that "mssql" is deprecated and shall no longer be used.
